@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 120" preserveAspectRatio="none">
+  <!-- Pincelada seca verde-limão (grafismo autoral FIT NO FAT) -->
+  <path fill="#D4FF40" d="M8 70 C40 52 90 46 140 40 L210 31 C260 25 310 22 362 19 L430 15 C480 13 530 12 592 8 L586 22 C560 26 540 27 528 31 L590 30 L584 44 C540 47 500 50 470 55 L575 57 L566 70 C500 74 450 78 400 82 L520 84 L505 95 C430 99 360 101 300 104 L180 108 C130 110 80 112 30 114 L40 104 L12 102 L30 92 L4 86 Z"/>
+  <path fill="#D4FF40" opacity="0.55" d="M60 116 C140 114 220 113 300 112 L250 118 C180 119 120 120 70 120 Z"/>
+</svg>

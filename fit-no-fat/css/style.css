@@ -1,0 +1,821 @@
+/* =========================================================
+   FIT NO FAT — style.css
+   Ordem: 1. Tokens  2. Reset/base  3. Layout  4. Cabeçalho
+          5. Hero  6. Filtros  7. Cards  8. Faixa de marca
+          9. Sobre/Contato/Rodapé  10. Responsividade
+   O CSS é mobile-first: primeiro o celular, depois telas maiores.
+   ========================================================= */
+
+
+/* ---------- 1. TOKENS (variáveis de cor, fonte e espaço) ---------- */
+:root {
+  --bg: #0C0D0C;
+  --surface: #171817;
+  --accent: #D4FF40;
+  --text: #F3F1ED;
+  --muted: #B6B8B2;
+  --line: #393B36;
+
+  --font-title: "Anton", "Barlow Condensed", Impact, "Arial Narrow", Arial, sans-serif;
+  --font-label: "Barlow Condensed", "Arial Narrow", Arial, sans-serif;
+  --font-text: "Inter", "Barlow", Arial, sans-serif;
+
+  --radius: 6px;
+  --space: clamp(1.25rem, 4vw, 3rem);
+  --max: 1280px;
+  /* Margem lateral que alinha hero e cabeçalho com o .container */
+  --side: max(var(--space), calc((100% - var(--max)) / 2 + var(--space)));
+}
+
+
+/* ---------- 2. RESET / BASE ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-text);
+  font-size: 1rem;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+h1, h2, h3, p {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+}
+
+/* Foco visível para quem navega pelo teclado */
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* Texto pequeno em caixa alta usado acima dos títulos */
+.eyebrow {
+  font-family: var(--font-label);
+  font-weight: 600;
+  font-size: 0.95rem;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 0.75rem;
+}
+
+/* Títulos de seção */
+h2 {
+  font-family: var(--font-title);
+  font-weight: 400;
+  font-size: clamp(2.6rem, 7vw, 4.5rem);
+  line-height: 0.95;
+  text-transform: uppercase;
+}
+
+h2 span {
+  color: var(--accent);
+  font-style: italic;
+}
+
+
+/* ---------- 3. LAYOUT ---------- */
+.container {
+  width: 100%;
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 0 var(--space);
+}
+
+
+/* ---------- 4. CABEÇALHO ---------- */
+.header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 2rem;
+  padding: 1.25rem var(--side);
+}
+
+/* Marca textual: condensada, itálica, com "NO" em verde-limão */
+.logo {
+  font-family: var(--font-title);
+  font-size: 1.9rem;
+  font-style: italic;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  transform: skewX(-6deg);
+}
+
+.logo span {
+  color: var(--accent);
+}
+
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+}
+
+.nav a {
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: 1.05rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: 0.25rem 0;
+  border-bottom: 2px solid transparent;
+  transition: border-color 0.2s, color 0.2s;
+}
+
+.nav a:hover {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+
+
+/* ---------- 5. HERO ---------- */
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding: 8.5rem var(--side) 3rem;
+  background:
+    linear-gradient(180deg, rgba(12, 13, 12, 0.55), var(--bg) 92%),
+    url("../assets/images/textura-concreto.webp") center / cover;
+}
+
+/* Pincelada verde-limão no canto inferior */
+.hero::after {
+  content: "";
+  position: absolute;
+  right: -6%;
+  bottom: 1.5rem;
+  width: 70%;
+  height: 46px;
+  background: url("../assets/images/pincelada.svg") center / 100% 100% no-repeat;
+  transform: rotate(-8deg);
+  opacity: 0.9;
+  z-index: 0;
+}
+
+/* Foto lifestyle em preto e branco, atrás do texto.
+   As bordas já vêm esfumadas na própria imagem (fundo transparente). */
+.hero-street {
+  position: absolute;
+  top: 3.5rem;
+  right: -10%;
+  width: min(85%, 460px);
+  opacity: 0.4;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 34rem;
+}
+
+.hero h1 {
+  font-family: var(--font-title);
+  font-weight: 400;
+  font-size: clamp(2.6rem, 13vw, 6rem);
+  line-height: 0.92;
+  text-transform: uppercase;
+  letter-spacing: 0.005em;
+  text-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+}
+
+.hero h1 span {
+  display: block;
+  color: var(--accent);
+  font-style: italic;
+}
+
+.hero-text {
+  max-width: 26rem;
+  margin: 1.25rem 0 1.75rem;
+  font-size: 1.1rem;
+  color: var(--text);
+}
+
+/* Botão principal (é um link âncora, não precisa de JS) */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.9rem 1.6rem;
+  background: var(--accent);
+  color: var(--bg);
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: 1.2rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border-radius: var(--radius);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 30px rgba(212, 255, 64, 0.25);
+}
+
+/* Área da foto do bowl, com selo e etiqueta */
+.hero-visual {
+  position: relative;
+  z-index: 1;
+  max-width: 560px;
+  margin: 1.5rem auto 0;
+}
+
+.hero-bowl {
+  width: 100%;
+  filter: drop-shadow(0 30px 40px rgba(0, 0, 0, 0.6));
+}
+
+/* Etiqueta de papel "Frango grelhado" */
+.hero-tag {
+  position: absolute;
+  left: 2%;
+  bottom: 16%;
+  padding: 0.35rem 0.9rem;
+  background: var(--text);
+  color: var(--bg);
+  font-family: var(--font-label);
+  font-weight: 800;
+  font-style: italic;
+  font-size: clamp(1.05rem, 3vw, 1.5rem);
+  line-height: 1;
+  text-transform: uppercase;
+  transform: rotate(-9deg);
+  box-shadow: 4px 6px 0 rgba(0, 0, 0, 0.45);
+  /* bordas "rasgadas" feitas com clip-path */
+  clip-path: polygon(0 6%, 8% 0, 30% 5%, 55% 0, 80% 4%, 100% 0, 98% 50%, 100% 94%, 75% 100%, 45% 95%, 20% 100%, 0 96%, 2% 50%);
+}
+
+/* Selo nutricional (dados ilustrativos) */
+.hero-badge {
+  position: absolute;
+  top: 2%;
+  right: 0;
+  padding: 0.7rem 0.9rem;
+  border: 2px solid var(--accent);
+  border-radius: var(--radius);
+  background: rgba(12, 13, 12, 0.82);
+  transform: rotate(4deg);
+  text-align: left;
+}
+
+.hero-badge p {
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  line-height: 1.1;
+}
+
+.hero-badge p + p {
+  margin-top: 0.5rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--line);
+}
+
+.hero-badge strong {
+  display: block;
+  font-family: var(--font-title);
+  font-weight: 400;
+  font-size: 2rem;
+  color: var(--accent);
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.hero-badge small {
+  display: block;
+  margin-top: 0.4rem;
+  font-size: 0.62rem;
+  color: var(--muted);
+}
+
+
+/* ---------- 6. FILTROS ---------- */
+.menu {
+  padding: 4.5rem 0 4rem;
+}
+
+.menu-head {
+  margin-bottom: 1.75rem;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-bottom: 2rem;
+}
+
+.filters button {
+  padding: 0.7rem 1.3rem;
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: 1.05rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: border-color 0.2s, background-color 0.2s, color 0.2s;
+}
+
+.filters button:hover {
+  border-color: var(--accent);
+}
+
+/* Botão ativo (o JS muda o aria-pressed para "true") */
+.filters button[aria-pressed="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--bg);
+}
+
+
+/* ---------- 7. CARDS DO CARDÁPIO ---------- */
+.menu-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+.menu-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  transition: border-color 0.25s;
+}
+
+/* Card escondido pelo filtro */
+.menu-card[hidden] {
+  display: none;
+}
+
+.menu-card img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  transition: transform 0.5s;
+}
+
+.menu-card:hover {
+  border-color: var(--accent);
+}
+
+.menu-card:hover img {
+  transform: scale(1.04);
+}
+
+.card-body {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  padding: 1.25rem 1.25rem 1.4rem;
+  background: var(--surface);
+}
+
+.card-tag {
+  align-self: flex-start;
+  margin-bottom: 0.7rem;
+  padding: 0.15rem 0.55rem;
+  background: var(--text);
+  color: var(--bg);
+  border-radius: 3px;
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.menu-card h3 {
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: 1.85rem;
+  line-height: 1.05;
+  text-transform: uppercase;
+}
+
+.card-desc {
+  margin: 0.4rem 0 1.25rem;
+  color: var(--muted);
+  font-size: 0.98rem;
+}
+
+/* Linha com proteína/kcal e preço, sempre no rodapé do card */
+.card-info {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: auto;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+}
+
+.card-macros {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.card-macros strong {
+  color: var(--text);
+}
+
+.price {
+  padding: 0.3rem 0.8rem;
+  background: var(--accent);
+  color: var(--bg);
+  border-radius: var(--radius);
+  font-family: var(--font-label);
+  font-weight: 800;
+  font-size: 1.3rem;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.menu-note {
+  margin-top: 2rem;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+.menu-note::before {
+  content: "* ";
+  color: var(--accent);
+}
+
+
+/* ---------- 8. FAIXA DE MARCA ---------- */
+.band {
+  position: relative;
+  overflow: hidden;
+  padding: 4.5rem 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background:
+    linear-gradient(90deg, var(--bg) 35%, rgba(12, 13, 12, 0.75)),
+    url("../assets/images/textura-concreto.webp") center / cover;
+}
+
+.band-inner {
+  display: grid;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+.band h2 {
+  font-size: clamp(3rem, 9vw, 6rem);
+}
+
+.band h2 span {
+  display: block;
+}
+
+/* Pincelada embaixo do título */
+.band-text h2::after {
+  content: "";
+  display: block;
+  width: min(360px, 80%);
+  height: 22px;
+  margin-top: 1rem;
+  background: url("../assets/images/pincelada.svg") center / 100% 100% no-repeat;
+}
+
+.band-text > p:last-child {
+  max-width: 30rem;
+  margin-top: 1.25rem;
+  color: var(--muted);
+  font-size: 1.05rem;
+}
+
+.band-photo {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  transform: rotate(2deg);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6);
+}
+
+
+/* ---------- 9. SOBRE, CONTATO E RODAPÉ ---------- */
+.about {
+  padding: 5rem 0 3.5rem;
+}
+
+.about-grid {
+  display: grid;
+  gap: 2rem;
+}
+
+.about-text p {
+  font-size: 1.1rem;
+  color: var(--text);
+}
+
+.about-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 2rem;
+  margin: 1.75rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.about-list li {
+  padding-left: 1.4rem;
+  position: relative;
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: 1.1rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* Pequeno traço verde antes de cada item */
+.about-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 0.9rem;
+  height: 3px;
+  background: var(--accent);
+  transform: skewX(-20deg);
+}
+
+.contact {
+  padding: 2.5rem 0 4.5rem;
+}
+
+.contact h2 {
+  padding-top: 2.5rem;
+  border-top: 1px solid var(--line);
+  font-size: clamp(2rem, 5vw, 2.75rem);
+  margin-bottom: 0.75rem;
+}
+
+.contact p {
+  max-width: 42rem;
+  color: var(--muted);
+}
+
+.footer {
+  padding: 2rem 0;
+  border-top: 1px solid var(--line);
+  background: #070807;
+}
+
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.footer p {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+
+/* ---------- 10. RESPONSIVIDADE ---------- */
+
+/* Celular e tablet: 3 cards por linha, em versão compacta */
+@media (max-width: 1023px) {
+  .menu-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.6rem;
+  }
+
+  .card-body {
+    padding: 0.6rem 0.55rem 0.7rem;
+  }
+
+  .card-tag {
+    margin-bottom: 0.4rem;
+    padding: 0.1rem 0.35rem;
+    font-size: 0.55rem;
+    letter-spacing: 0.08em;
+  }
+
+  .menu-card h3 {
+    font-size: 0.95rem;
+    overflow-wrap: anywhere;
+  }
+
+  .card-desc {
+    margin: 0.25rem 0 0.6rem;
+    font-size: 0.72rem;
+    line-height: 1.35;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .card-info {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.4rem;
+    padding-top: 0.5rem;
+  }
+
+  .card-macros {
+    font-size: 0.68rem;
+    line-height: 1.3;
+  }
+
+  .price {
+    align-self: stretch;
+    text-align: center;
+    padding: 0.2rem 0.3rem;
+    font-size: 0.9rem;
+  }
+}
+
+/* Tablet: cards um pouco maiores */
+@media (min-width: 640px) and (max-width: 1023px) {
+  .menu-grid {
+    gap: 1rem;
+  }
+
+  .card-body {
+    padding: 1rem;
+  }
+
+  .card-tag {
+    font-size: 0.7rem;
+  }
+
+  .menu-card h3 {
+    font-size: 1.35rem;
+  }
+
+  .card-desc {
+    font-size: 0.85rem;
+  }
+
+  .card-macros {
+    font-size: 0.8rem;
+  }
+
+  .price {
+    font-size: 1.1rem;
+  }
+}
+
+@media (min-width: 768px) {
+  /* Recuo do "DE VERDADE." só em telas maiores */
+  .hero h1 span {
+    padding-left: 0.35em;
+  }
+
+  .about-grid {
+    grid-template-columns: 1fr 1.3fr;
+    align-items: start;
+  }
+
+  .band-inner {
+    grid-template-columns: 1.1fr 1fr;
+  }
+
+  .hero-badge {
+    padding: 1rem 1.2rem;
+  }
+
+  .hero-badge strong {
+    font-size: 2.8rem;
+  }
+}
+
+/* Desktop: hero em duas colunas e cards em 3 colunas */
+@media (min-width: 1024px) {
+  .hero {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    align-items: center;
+    min-height: clamp(640px, 92vh, 860px);
+    padding-top: 6rem;
+    padding-bottom: 4rem;
+  }
+
+  /* No desktop a foto lifestyle fica no centro, entre o texto e o bowl */
+  .hero-street {
+    top: 0;
+    left: 27%;
+    right: auto;
+    width: 36%;
+    max-width: 620px;
+    opacity: 0.85;
+  }
+
+  .hero-visual {
+    max-width: 680px;
+    width: 100%;
+    margin: 0 0 0 auto;
+  }
+
+  .hero::after {
+    width: 42%;
+    height: 60px;
+    right: -4%;
+  }
+
+  .menu-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  /* Card em destaque: ocupa 2 colunas, com foto à esquerda */
+  .menu-card--destaque {
+    grid-column: span 2;
+    flex-direction: row;
+  }
+
+  .menu-card--destaque img {
+    width: 58%;
+    aspect-ratio: auto;
+  }
+
+  .menu-card--destaque .card-body {
+    justify-content: center;
+    padding: 2rem;
+  }
+
+  .menu-card--destaque h3 {
+    font-size: 2.6rem;
+  }
+
+  .menu-card--destaque .card-info {
+    margin-top: 0.5rem;
+  }
+}
+
+/* Telas muito estreitas (320 px) */
+@media (max-width: 380px) {
+  .nav {
+    gap: 1rem;
+  }
+
+  .filters button {
+    padding: 0.6rem 0.9rem;
+    font-size: 0.95rem;
+  }
+}
+
+/* Respeita quem prefere menos movimento */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}

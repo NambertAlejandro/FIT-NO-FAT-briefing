@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FIT NO FAT | Comida e doces fitness com sabor real</title>
+  <meta name="description" content="Cardápio demonstrativo da FIT NO FAT: refeições, lanches, doces fitness e bebidas.">
+
+  <!-- Fontes externas são opcionais: sem internet, o CSS usa fontes de fallback. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:ital,wght@0,600;0,700;1,700;1,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+
+  <!-- ===== CABEÇALHO ===== -->
+  <header class="header">
+    <a class="logo" href="#inicio" aria-label="FIT NO FAT, voltar ao início">FIT <span>NO</span> FAT</a>
+
+    <nav class="nav" aria-label="Navegação principal">
+      <a href="#cardapio">Cardápio</a>
+      <a href="#sobre">Sobre</a>
+      <a href="#contato">Contato</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- ===== HERO ===== -->
+    <section class="hero" id="inicio" aria-labelledby="titulo-hero">
+      <!-- Foto lifestyle em camada de fundo (decorativa) -->
+      <img class="hero-street" src="assets/images/hero-street.webp" alt="" width="1000" height="1250">
+
+      <div class="hero-content">
+        <p class="eyebrow">Refeições · Lanches · Doces</p>
+        <h1 id="titulo-hero">
+          Combustível
+          <span>de verdade.</span>
+        </h1>
+        <p class="hero-text">Refeições, lanches e doces fitness com sabor real, para o seu ritmo de vida.</p>
+        <a class="btn" href="#cardapio">Ver cardápio <span aria-hidden="true">→</span></a>
+      </div>
+
+      <div class="hero-visual">
+        <img class="hero-bowl" src="assets/images/hero-bowl.webp"
+             alt="Bowl preto com frango grelhado fatiado, quinoa, brócolis, abacate, repolho roxo e tomates"
+             width="1000" height="1000">
+
+        <p class="hero-tag">Frango grelhado</p>
+
+        <div class="hero-badge">
+          <p><strong>42g</strong> proteína</p>
+          <p><strong>520</strong> kcal</p>
+          <small>Valores ilustrativos</small>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CARDÁPIO ===== -->
+    <section class="menu" id="cardapio" aria-labelledby="titulo-cardapio">
+      <div class="container">
+
+        <div class="menu-head">
+          <p class="eyebrow">Cardápio</p>
+          <h2 id="titulo-cardapio">Escolha seu <span>fuel.</span></h2>
+        </div>
+
+        <!-- Botões do filtro: a única interação em JavaScript -->
+        <div class="filters" role="group" aria-label="Filtrar cardápio">
+          <button type="button" data-filter="todos" aria-pressed="true">Todos</button>
+          <button type="button" data-filter="refeicoes" aria-pressed="false">Refeições</button>
+          <button type="button" data-filter="lanches" aria-pressed="false">Lanches</button>
+          <button type="button" data-filter="doces" aria-pressed="false">Doces fitness</button>
+          <button type="button" data-filter="bebidas" aria-pressed="false">Bebidas</button>
+        </div>
+
+        <div class="menu-grid">
+
+          <!-- Refeições -->
+          <article class="menu-card" data-category="refeicoes">
+            <img src="assets/images/bowl-performance.webp" alt="Bowl de frango grelhado fatiado com quinoa, brócolis, abacate e tomates" loading="lazy" width="960" height="720">
+            <div class="card-body">
+              <p class="card-tag">Refeição</p>
+              <h3>Bowl Performance</h3>
+              <p class="card-desc">Frango grelhado, quinoa, vegetais e molho da casa.</p>
+              <div class="card-info">
+                <p class="card-macros"><strong>42 g</strong> proteína · <strong>520</strong> kcal</p>
+                <p class="price">R$ 29,90</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="menu-card" data-category="refeicoes">
+            <img src="assets/images/beef-fuel.webp" alt="Carne grelhada fatiada sobre arroz soltinho com pimentões em bowl preto" loading="lazy" width="720" height="540">
+            <div class="card-body">
+              <p class="card-tag">Refeição</p>
+              <h3>Beef Fuel</h3>
+              <p class="card-desc">Carne grelhada, arroz e legumes.</p>
+              <div class="card-info">
+                <p class="card-macros"><strong>38 g</strong> proteína · <strong>550</strong> kcal</p>
+                <p class="price">R$ 34,90</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Lanches -->
+          <article class="menu-card" data-category="lanches">
+            <img src="assets/images/wrap-fit.webp" alt="Wrap tostado cortado ao meio, recheado com frango, folhas e tomate" loading="lazy" width="960" height="720">
+            <div class="card-body">
+              <p class="card-tag">Lanche</p>
+              <h3>Wrap Fit</h3>
+              <p class="card-desc">Frango, cream cheese light e folhas frescas.</p>
+              <div class="card-info">
+                <p class="card-macros"><strong>36 g</strong> proteína · <strong>410</strong> kcal</p>
+                <p class="price">R$ 24,90</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="menu-card" data-category="lanches">
+            <img src="assets/images/smash-protein.webp" alt="Hambúrguer de carne em pão tostado com alface, tomate e cebola" loading="lazy" width="960" height="720">
+            <div class="card-body">
+              <p class="card-tag">Lanche</p>
+              <h3>Smash Protein</h3>
+              <p class="card-desc">Hambúrguer de carne, pão e salada.</p>
+              <div class="card-info">
+                <p class="card-macros"><strong>32 g</strong> proteína · <strong>480</strong> kcal</p>
+                <p class="price">R$ 27,90</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Doces fitness -->
+          <article class="menu-card menu-card--destaque" data-category="doces">
+            <img src="assets/images/brownie-protein.webp" alt="Brownies de chocolate empilhados com calda e migalhas" loading="lazy" width="960" height="720">
+            <div class="card-body">
+              <p class="card-tag">Doce fitness</p>
+              <h3>Brownie Protein</h3>
+              <p class="card-desc">Brownie de chocolate com whey.</p>
+              <div class="card-info">
+                <p class="card-macros"><strong>18 g</strong> proteína · <strong>280</strong> kcal</p>
+                <p class="price">R$ 16,90</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="menu-card" data-category="doces">
+            <img src="assets/images/cookie-power.webp" alt="Pilha de cookies grossos com gotas de chocolate" loading="lazy" width="960" height="720">
+            <div class="card-body">
+              <p class="card-tag">Doce fitness</p>
+              <h3>Cookie Power</h3>
+              <p class="card-desc">Cookie de aveia e gotas de chocolate.</p>
+              <div class="card-info">
+                <p class="card-macros"><strong>12 g</strong> proteína · <strong>230</strong> kcal</p>
+                <p class="price">R$ 12,90</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Bebidas -->
+          <article class="menu-card" data-category="bebidas">
+            <img src="assets/images/shake-chocolate.webp" alt="Shake de chocolate em garrafa de vidro com canudo preto" loading="lazy" width="960" height="720">
+            <div class="card-body">
+              <p class="card-tag">Bebida</p>
+              <h3>Shake de chocolate</h3>
+              <p class="card-desc">Bebida cremosa de cacau com whey.</p>
+              <div class="card-info">
+                <p class="card-macros"><strong>25 g</strong> proteína · <strong>240</strong> kcal</p>
+                <p class="price">R$ 19,90</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="menu-card" data-category="bebidas">
+            <img src="assets/images/citrus-fresh.webp" alt="Bebida gelada de limão com hortelã e rodela de limão no copo" loading="lazy" width="960" height="720">
+            <div class="card-body">
+              <p class="card-tag">Bebida</p>
+              <h3>Citrus Fresh</h3>
+              <p class="card-desc">Bebida refrescante de limão e hortelã.</p>
+              <div class="card-info">
+                <p class="card-macros"><strong>0 g</strong> proteína · <strong>65</strong> kcal</p>
+                <p class="price">R$ 9,90</p>
+              </div>
+            </div>
+          </article>
+
+        </div>
+
+        <p class="menu-note">Cardápio demonstrativo. Preços e informações nutricionais ilustrativos.</p>
+      </div>
+    </section>
+
+    <!-- ===== FAIXA DE MARCA ===== -->
+    <section class="band" aria-labelledby="titulo-faixa">
+      <div class="container band-inner">
+        <div class="band-text">
+          <p class="eyebrow">Manifesto</p>
+          <h2 id="titulo-faixa">Sabor real. <span>No seu ritmo.</span></h2>
+          <p>Do treino da manhã ao rolê da noite: comida com proteína, ingrediente de verdade e doce que vale cada mordida.</p>
+        </div>
+        <img class="band-photo" src="assets/images/torta-cookie.webp" alt="Torta de cookie cortada, com recheio cremoso de amendoim e calda de chocolate" loading="lazy" width="960" height="720">
+      </div>
+    </section>
+
+    <!-- ===== SOBRE E CONTATO ===== -->
+    <section class="about" id="sobre" aria-labelledby="titulo-sobre">
+      <div class="container about-grid">
+        <div>
+          <p class="eyebrow">Sobre</p>
+          <h2 id="titulo-sobre">Feito pra quem <span>não para.</span></h2>
+        </div>
+        <div class="about-text">
+          <p>A FIT NO FAT nasceu da rua, da pista e do treino. A ideia é simples: comida bem feita, com proteína e sabor de verdade, servida no ritmo de quem vive a cidade. Pratos completos, lanches práticos e doces fitness que ninguém precisa esconder.</p>
+          <ul class="about-list">
+            <li>Proteína em cada prato</li>
+            <li>Doces que valem a pena</li>
+            <li>Para o seu estilo de vida</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contato" aria-labelledby="titulo-contato">
+      <div class="container">
+        <h2 id="titulo-contato">Contato</h2>
+        <p>Este é um projeto demonstrativo, criado para estudo de HTML, CSS e JavaScript. A FIT NO FAT é uma marca fictícia: não há loja física, telefone, perfis sociais ou pedidos reais.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== RODAPÉ ===== -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <a class="logo" href="#inicio">FIT <span>NO</span> FAT</a>
+      <p>© 2026 FIT NO FAT · Marca fictícia · Projeto de estudo</p>
+    </div>
+  </footer>
+
+</body>
+</html>
